@@ -308,10 +308,16 @@
     document.querySelectorAll('.stat .num')
     .forEach(function(el){
 
+      var rawCount=el.getAttribute('data-count');
+
+      if(rawCount===null)return;
+
       var target=parseInt(
-        el.getAttribute('data-count'),
+        rawCount,
         10
       );
+
+      if(isNaN(target))return;
 
       var suffix=
       el.getAttribute('data-suffix') || '';
