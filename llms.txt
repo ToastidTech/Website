@@ -23,13 +23,13 @@ electric-blue aesthetic.
   https://x.com/Toastid
 
 ## Apps (all progressive web apps — no app store needed; install from the browser)
-- Ravuna — flagship AI receptionist with Dispatch Board. Answers your
+- Ravuna — flagship AI receptionist with Ravuna Dispatch. Answers your
   business line 24/7, books jobs by tech skill and service zone onto a live
   dispatch board inside the Ravuna portal (one client, one portal; Hestrel
   rolls into the same portal), drag-to-reassign with double-booking blocked,
   unassigned emergency queue, on-the-way customer texts, tech mobile view,
   and logs every call to your CRM.
-  Dispatch production board is rolling out
+  Ravuna Dispatch is rolling out
   with founding build partners (clickable demo available). White-label.
   https://tryravuna.com/#dispatch
   (Essential $249/mo, 500 minutes, dispatch up to 3 techs; Professional
