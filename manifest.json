@@ -1,14 +1,13 @@
 {
   "name": "Toastid Tech, LLC",
   "short_name": "Toastid",
-  "description": "AI Development, Consulting, and Product Studio",
+  "description": "Turning IDEAS into intelligent solutions. AI consulting and Progressive Web App development for small businesses.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#050816",
   "theme_color": "#00B8FF",
-
   "icons": [
     {
       "src": "assets/logos/icon-192.png",
@@ -20,5 +19,11 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "id": "/",
+  "lang": "en",
+  "categories": [
+    "business",
+    "productivity"
   ]
 }
