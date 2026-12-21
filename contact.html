@@ -146,6 +146,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <form class="reveal in" action="https://formspree.io/f/xeeryaze" method="POST">
         <div class="form-field"><label for="name">Name</label><input type="text" id="name" name="name" required></div>
         <div class="form-field"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+        <div class="form-field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="If you'd rather we call you back"></div>
+        <div class="form-field"><label style="display:flex;gap:8px;align-items:flex-start;line-height:1.5;"><input type="checkbox" id="sms-consent" name="sms_consent" value="yes" style="margin-top:3px;"> <span>Text me about my inquiry, appointments, and services. Message frequency varies, message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</span></label></div>
         <div class="form-field"><label for="subject">What's this about?</label><input type="text" id="subject" name="subject" placeholder="e.g. Business Audit inquiry"></div>
         <div class="form-field"><label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea></div>
         <button type="submit" class="submit-btn">Send Message →</button>
