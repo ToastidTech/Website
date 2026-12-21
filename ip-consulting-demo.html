@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP Consulting — Client Portal (Demo)</title>
+<style>
+:root{--bg:#070b14;--panel:#0e1626;--panel2:#121e33;--line:#223453;--txt:#eaf1ff;--mut:#93a7c9;--acc:#2ea8ff;--acc2:#37e0b0;--warn:#ffb84d;--bad:#ff6b7a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#123a6b55,transparent),var(--bg);color:var(--txt)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#070b14ee;backdrop-filter:blur(8px);z-index:5}
+.brand{display:flex;gap:14px;align-items:center}.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#6a5cff);display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.pill{border:1px solid var(--warn);color:var(--warn);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+.hero h2{font-size:34px;margin:6px 0 8px;line-height:1.15}.hero p{color:var(--mut);max-width:760px;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px 0}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{font-size:30px;display:block}.stat span{color:var(--mut);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+button.tab{background:var(--panel);color:var(--mut);border:1px solid var(--line);padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+button.tab.on{background:var(--acc);color:#04101f;border-color:var(--acc)}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 6px}.card p{color:var(--mut);line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.t-due{background:#ffb84d22;color:var(--warn)}.t-ok{background:#37e0b022;color:var(--acc2)}.t-act{background:#2ea8ff22;color:var(--acc)}.t-bad{background:#ff6b7a22;color:var(--bad)}
+input,select{background:#0a1220;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:20px}.timeline div{margin:0 0 16px;position:relative}
+.timeline div:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);position:absolute;left:-26px;top:5px}
+.timeline small{color:var(--mut)}
+.drop{border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:26px;border-top:1px solid var(--line)}
+@media(max-width:640px){.hero h2{font-size:26px}table{font-size:13px}th:nth-child(4),td:nth-child(4){display:none}}
+</style></head><body>
+<header><div class="brand"><div class="mark">IP</div><div><h1>IP Consulting</h1><p>Client Portal · EU trademark filings &amp; patent validations</p></div></div><span class="pill">DEMO — SAMPLE DATA</span></header>
+<div class="wrap">
+<div class="hero"><h2>Every filing, deadline, and document — one place.</h2>
+<p>Clients see status and next steps without emailing your team. Your team sees what is due this week across all 17 states, before it is urgent.</p></div>
+<div class="stats">
+<div class="stat"><b>128</b><span>Active matters</span></div>
+<div class="stat"><b>17</b><span>States covered</span></div>
+<div class="stat"><b>9</b><span>Deadlines in next 14 days</span></div>
+<div class="stat"><b>4</b><span>Waiting on client documents</span></div>
+</div>
+<nav class="tabs">
+<button class="tab on" data-v="dash">Dashboard</button>
+<button class="tab" data-v="tracker">Filing Tracker</button>
+<button class="tab" data-v="client">Client View</button>
+<button class="tab" data-v="intake">Document Intake</button>
+<button class="tab" data-v="digest">Deadline Digest</button>
+</nav>
+
+<section class="view on" id="dash">
+<div class="card"><h3>Needs attention this week</h3><p>Sorted by deadline, not by who emailed last.</p>
+<table><tr><th>Matter</th><th>Client</th><th>Next step</th><th>State</th><th>Due</th><th>Status</th></tr>
+<tr><td><b>EP validation — “NORDLYS”</b></td><td>Sample Client A</td><td>File validation + translation</td><td>DE</td><td>Jan 6, 2027</td><td><span class="tag t-due">Due soon</span></td></tr>
+<tr><td><b>EU trademark — “VELMARA”</b></td><td>Sample Client B</td><td>Respond to office action</td><td>EUIPO</td><td>Jan 12, 2027</td><td><span class="tag t-act">In progress</span></td></tr>
+<tr><td><b>EP validation — “KITE&amp;CO”</b></td><td>Sample Client C</td><td>Signed power of attorney</td><td>FR · IT · ES</td><td>Jan 15, 2027</td><td><span class="tag t-bad">Waiting on client</span></td></tr>
+<tr><td><b>Renewal — “ORBITAL”</b></td><td>Sample Client D</td><td>Confirm renewal instructions</td><td>NL</td><td>Feb 2, 2027</td><td><span class="tag t-ok">On track</span></td></tr>
+</table></div>
+<div class="grid">
+<div class="card"><h3>What clients stop asking</h3><p>“Any update?” — status, documents, and next steps are in their login, updated as your team works the matter.</p></div>
+<div class="card"><h3>What your team stops hunting</h3><p>Priority documents, translations, and signed forms arrive organized by case — not buried in inboxes.</p></div>
+<div class="card"><h3>What never slips</h3><p>Application, validation, renewal, and office-action deadlines surface in a daily digest before they bite.</p></div>
+</div></section>
+
+<section class="view" id="tracker">
+<div class="card"><div class="row"><h3 class="grow">Filing tracker</h3>
+<input id="q" placeholder="Search matter or client…" oninput="filterRows()">
+<select id="st" onchange="filterRows()"><option value="">All statuses</option><option>Due soon</option><option>In progress</option><option>Waiting on client</option><option>On track</option></select></div>
+<table id="tbl"><tr><th>Matter</th><th>Client</th><th>Type</th><th>States</th><th>Due</th><th>Status</th></tr>
+<tr><td><b>NORDLYS</b></td><td>Sample Client A</td><td>EP validation</td><td>DE, AT, CH</td><td>Jan 6, 2027</td><td>Due soon</td></tr>
+<tr><td><b>VELMARA</b></td><td>Sample Client B</td><td>EU trademark</td><td>EUIPO</td><td>Jan 12, 2027</td><td>In progress</td></tr>
+<tr><td><b>KITE&amp;CO</b></td><td>Sample Client C</td><td>EP validation</td><td>FR, IT, ES</td><td>Jan 15, 2027</td><td>Waiting on client</td></tr>
+<tr><td><b>ORBITAL</b></td><td>Sample Client D</td><td>Renewal</td><td>NL, BE</td><td>Feb 2, 2027</td><td>On track</td></tr>
+<tr><td><b>HELIX BIO</b></td><td>Sample Client E</td><td>EP validation</td><td>GB, IE, DK, SE</td><td>Feb 18, 2027</td><td>On track</td></tr>
+<tr><td><b>ATLAS FOODS</b></td><td>Sample Client F</td><td>EU trademark</td><td>EUIPO</td><td>Mar 3, 2027</td><td>In progress</td></tr>
+</table><p id="none" style="display:none">No matters match that filter.</p></div></section>
+
+<section class="view" id="client">
+<div class="card"><h3>Client view — “VELMARA” EU trademark</h3><p>Exactly what Sample Client B sees when they log in. No status emails needed.</p>
+<div class="timeline">
+<div><b>Application filed</b><br><small>EUIPO · application received and docketed</small></div>
+<div><b>Examination</b><br><small>Office action received — response being prepared by IP Consulting</small></div>
+<div><b>Your next step</b><br><small>Approve the draft response by Jan 8, 2027</small></div>
+<div><b>Publication &amp; registration</b><br><small>Estimated after examination closes</small></div>
+</div></div>
+<div class="grid">
+<div class="card"><h3>Documents</h3><p>✓ Filing receipt<br>✓ Office action<br>○ Draft response (in preparation)</p></div>
+<div class="card"><h3>Next deadline</h3><p><b style="color:var(--txt);font-size:22px">Jan 12, 2027</b><br>Office-action response · EUIPO</p></div>
+</div></section>
+
+<section class="view" id="intake">
+<div class="card"><h3>Document intake</h3><p>Clients upload priority documents, translations, and signed forms — filed to the right case automatically.</p>
+<div class="drop"><b style="color:var(--txt)">Drop files here</b><br>PDF, DOCX, or scans · organized by matter on arrival</div>
+<table style="margin-top:14px"><tr><th>Document</th><th>Matter</th><th>From</th><th>Status</th></tr>
+<tr><td>Priority document (certified copy)</td><td>NORDLYS</td><td>Sample Client A</td><td><span class="tag t-ok">Received</span></td></tr>
+<tr><td>German translation — claims</td><td>NORDLYS</td><td>Translator</td><td><span class="tag t-act">In review</span></td></tr>
+<tr><td>Signed power of attorney</td><td>KITE&amp;CO</td><td>Sample Client C</td><td><span class="tag t-bad">Requested</span></td></tr>
+</table></div></section>
+
+<section class="view" id="digest">
+<div class="card"><h3>Team deadline digest — this week</h3><p>One daily summary for the whole team. Nothing depends on one person's inbox.</p>
+<table><tr><th>Day</th><th>Deadline</th><th>Matter</th><th>Owner</th></tr>
+<tr><td>Mon</td><td>Validation filing</td><td>NORDLYS · DE</td><td>Team member 1</td></tr>
+<tr><td>Wed</td><td>Client approval chase</td><td>VELMARA draft response</td><td>Team member 2</td></tr>
+<tr><td>Fri</td><td>Signed forms deadline</td><td>KITE&amp;CO · FR/IT/ES</td><td>Team member 1</td></tr>
+</table></div>
+<div class="card"><h3>Full Portal vs. Pilot</h3>
+<p><b style="color:var(--txt)">Pilot — $4,950 + $199/mo:</b> filing tracker + client view.<br>
+<b style="color:var(--txt)">Full Portal — $7,500 + $249/mo (recommended):</b> everything above, plus document intake and the team deadline digest — the two tabs that stop the inbox chase.</p></div>
+</section>
+</div>
+<footer>Demo prepared by Toastid Tech, LLC · Turning IDEAS into intelligent solutions · toastidtech.com · (479) 339-1504<br>All clients, matters, and dates shown are samples for demonstration.</footer>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.v).classList.add('on')});
+function filterRows(){const q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('st').value;let n=0;
+document.querySelectorAll('#tbl tr').forEach((r,i)=>{if(!i)return;const t=r.textContent.toLowerCase();const show=t.includes(q)&&(!s||r.textContent.includes(s));r.style.display=show?'':'none';if(show)n++});
+document.getElementById('none').style.display=n?'none':'block'}
+</script></body></html>
